@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotosWeb</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>MotosWeb</h1>
+      <p>Comunidad de motos, fotos, opiniones y noticias.</p>
+    </div>
+    <nav class="main-nav">
+      <a href="#galeria">Galería</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#comparte">Comparte</a>
+      <a href="#admin">Control</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h2>Bienvenido a MotosWeb</h2>
+        <p>Descubre motos impresionantes, comparte tus fotos y opiniones, y revisa las últimas novedades del mundo motero.</p>
+      </div>
+      <div class="hero-image">
+        <img src="images/bike1.svg" alt="Moto deportiva" />
+      </div>
+    </section>
+
+    <section id="galeria" class="section section-gallery">
+      <div class="section-header">
+        <h2>Espacio visual para motos</h2>
+        <p>Una selección de motos destacadas para inspirarte.</p>
+      </div>
+      <div class="gallery-grid">
+        <article class="card">
+          <img src="images/bike1.svg" alt="Moto deportiva roja" />
+          <h3>Rayo Rojo</h3>
+          <p>Moto deportiva con diseño agresivo y rendimiento urbano.</p>
+        </article>
+        <article class="card">
+          <img src="images/bike2.svg" alt="Moto touring azul" />
+          <h3>Gran Touring</h3>
+          <p>Viajes largos con comodidad, maletas laterales y estilo aventurero.</p>
+        </article>
+        <article class="card">
+          <img src="images/bike3.svg" alt="Moto custom negra" />
+          <h3>Custom Negra</h3>
+          <p>Estilo clásico con detalles personalizados y un sonido profundo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="noticias" class="section section-news">
+      <div class="section-header">
+        <h2>Noticias recientes</h2>
+        <p>Lo más nuevo del mundo de las motos, lanzamientos y tendencias.</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-card">
+          <h3>Nueva naked eléctrica</h3>
+          <p>Una motocicleta sin carenado llega con autonomía extendida y diseño moderno.</p>
+        </article>
+        <article class="news-card">
+          <h3>Campaña de seguridad motera</h3>
+          <p>Recomendaciones para salir en ruta con casco integral y ropa certificada.</p>
+        </article>
+        <article class="news-card">
+          <h3>Evento de rutas 2026</h3>
+          <p>Quedadas y salidas en grupo para disfrutar de curvas, paisajes y amigos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparte" class="section section-share">
+      <div class="section-header">
+        <h2>Comparte tu moto</h2>
+        <p>Sube una foto, describe tu moto y deja tu opinión. Solo el administrador puede aprobar las publicaciones.</p>
+      </div>
+      <div class="share-layout">
+        <form id="shareForm" class="share-form">
+          <label>
+            Nombre:
+            <input type="text" id="userName" placeholder="Tu nombre" required />
+          </label>
+          <label>
+            Modelo de la moto:
+            <input type="text" id="bikeModel" placeholder="Ej. Yamaha R1" required />
+          </label>
+          <label>
+            Opinión:
+            <textarea id="userOpinion" rows="4" placeholder="Cuéntanos tu experiencia" required></textarea>
+          </label>
+          <label>
+            Foto de la moto (URL o archivo):
+            <input type="url" id="photoUrl" placeholder="https://" />
+          </label>
+          <label>
+            O selecciona un archivo:
+            <input type="file" id="photoFile" accept="image/*" />
+          </label>
+          <button type="submit">Enviar para aprobación</button>
+          <p class="hint">La publicación quedará pendiente hasta que el administrador la apruebe.</p>
+        </form>
+
+        <div class="preview-card">
+          <h3>Publicaciones aprobadas</h3>
+          <div id="approvedPosts" class="posts-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="section section-admin">
+      <div class="section-header">
+        <h2>Panel de control</h2>
+        <p>Solo tú puedes aprobar o rechazar lo que se publica en MotosWeb.</p>
+      </div>
+      <div class="admin-box">
+        <label>
+          Contraseña de administrador:
+          <input type="password" id="adminPassword" placeholder="Ingresa tu clave" />
+        </label>
+        <button id="adminLogin">Abrir control</button>
+        <div id="adminAlert" class="admin-alert"></div>
+        <div id="pendingPanel" class="pending-panel hidden">
+          <h3>Publicaciones pendientes</h3>
+          <div id="pendingPosts" class="posts-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 MotosWeb — Tu comunidad motera con control centralizado.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
